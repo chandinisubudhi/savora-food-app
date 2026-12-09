@@ -1,0 +1,289 @@
+
+/* Main Page */
+
+.about-page {
+  width: 100%;
+  background: #fffdf7;
+  color: #203b2d;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* Common Tag */
+
+.about-tag {
+  color: #b58b45;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+/* Hero Section */
+
+.about-hero {
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 70px 20px;
+  background:
+    linear-gradient(rgba(15, 43, 30, 0.78), rgba(15, 43, 30, 0.78)),
+    url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600")
+    center/cover no-repeat;
+}
+
+.about-hero-content {
+  max-width: 750px;
+}
+
+.about-hero h1 {
+  color: #fffdf7;
+  font-size: 52px;
+  margin: 10px 0 20px;
+  font-family: Georgia, serif;
+}
+
+.about-hero p {
+  color: #f1eadc;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+/* Buttons */
+
+.about-btn {
+  display: inline-block;
+  background: #c49a55;
+  color: #173c2b;
+  text-decoration: none;
+  padding: 14px 30px;
+  border-radius: 5px;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.about-btn:hover {
+  background: #e0bd7c;
+  transform: translateY(-3px);
+}
+
+/* About Introduction */
+
+.about-intro {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  max-width: 1150px;
+  margin: auto;
+  padding: 90px 30px;
+}
+
+.about-intro-image {
+  flex: 1;
+}
+
+.about-intro-image img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.about-intro-content {
+  flex: 1;
+}
+
+.about-intro-content h2,
+.why-heading h2 {
+  font-size: 36px;
+  line-height: 1.3;
+  color: #173c2b;
+  font-family: Georgia, serif;
+  margin-bottom: 20px;
+}
+
+.about-intro-content p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+/* Mission and Vision */
+
+.mission-vision {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 65px 8%;
+  background: #f1eee4;
+}
+
+.mv-card {
+  background: #fffdf7;
+  padding: 35px;
+  text-align: center;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+  transition: 0.3s ease;
+}
+
+.mv-card:hover {
+  transform: translateY(-7px);
+}
+
+.mv-icon {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.mv-card h3 {
+  color: #173c2b;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.mv-card p {
+  color: #666;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+/* Why Choose SAVORA */
+
+.why-savora {
+  padding: 85px 8%;
+}
+
+.why-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 45px;
+}
+
+.why-heading p {
+  color: #777;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.why-card {
+  text-align: center;
+  background: white;
+  padding: 32px 20px;
+  border-radius: 10px;
+  border: 1px solid #eee8da;
+  transition: 0.3s ease;
+}
+
+.why-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(23, 60, 43, 0.1);
+  border-color: #c49a55;
+}
+
+.why-icon {
+  font-size: 38px;
+  margin-bottom: 18px;
+}
+
+.why-card h3 {
+  color: #173c2b;
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.why-card p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Closing Banner */
+
+.about-banner {
+  background: #173c2b;
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.about-banner h2 {
+  color: #fffdf7;
+  font-size: 34px;
+  font-family: Georgia, serif;
+  margin-bottom: 15px;
+}
+
+.about-banner p {
+  color: #e2dfd2;
+  margin-bottom: 28px;
+  font-size: 16px;
+}
+
+.banner-btn {
+  background: #d4ad6a;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+  .about-intro {
+    gap: 30px;
+  }
+
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-hero h1 {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 650px) {
+  .about-intro {
+    flex-direction: column;
+    padding: 55px 22px;
+  }
+
+  .about-intro-image img {
+    height: 280px;
+  }
+
+  .about-intro-content h2,
+  .why-heading h2 {
+    font-size: 29px;
+  }
+
+  .mission-vision {
+    flex-direction: column;
+    padding: 45px 22px;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-hero h1 {
+    font-size: 35px;
+  }
+
+  .about-banner h2 {
+    font-size: 27px;
+  }
+}
