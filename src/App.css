@@ -1,179 +1,163 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: 'Poppins', sans-serif;
-  background: #ffffff;
-}
-
-/* Header */
+/* PREMIUM SAVORA NAVBAR */
 
 .savora-header {
   width: 100%;
-  height: 85px;
-  padding: 0 7%;
+  min-height: 95px;
+  padding: 12px 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #ffffff;
-  border-bottom: 1px solid #f1f1f1;
-  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+  background: #101C22;
+  border-bottom: 1px solid #C9A875;
+  box-sizing: border-box;
 }
 
-/* Logo */
+/* LOGO */
 
 .savora-logo {
   display: flex;
   align-items: center;
+  gap: 12px;
   text-decoration: none;
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -1.5px;
+  flex-shrink: 0;
 }
 
-.logo-icon {
-  font-size: 27px;
-  margin-right: 7px;
+.logo-monogram {
+  width: 49px;
+  height: 49px;
+  border: 1px solid #C9A875;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 35px;
+  font-style: italic;
+  font-weight: 500;
+  color: #C9A875;
+  transition: 0.3s ease;
+}
+
+.savora-logo:hover .logo-monogram {
+  background: #C9A875;
+  color: #101C22;
+  transform: rotate(-8deg);
+}
+
+.logo-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .logo-text {
-  color: #292929;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  line-height: 1;
+  color: #F2EEE5;
 }
 
-.logo-dot {
-  color: #f15a38;
+.logo-tagline {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #C9A875;
+  font-weight: 500;
+  margin-top: 4px;
 }
 
-/* Navigation */
+/* NAVIGATION */
 
 .savora-nav {
   display: flex;
   align-items: center;
-  gap: 34px;
+  gap: 30px;
 }
 
 .savora-nav a {
   text-decoration: none;
-  color: #444444;
-  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
   font-weight: 500;
+  color: #F2EEE5;
   transition: 0.3s ease;
-  position: relative;
 }
 
 .savora-nav a:hover {
-  color: #f15a38;
+  color: #C9A875;
 }
 
-.savora-nav a::after {
-  content: "";
-  position: absolute;
-  width: 0;
-  height: 2px;
-  background: #f15a38;
-  left: 0;
-  bottom: -7px;
-  transition: 0.3s ease;
-}
-
-.savora-nav a:hover::after {
-  width: 100%;
-}
-
-/* Right Actions */
+/* HEADER ACTIONS */
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 20px;
 }
 
 .signup-link {
   text-decoration: none;
-  color: #333333;
-  font-size: 14px;
-  font-weight: 500;
-  transition: 0.3s;
+  color: #F2EEE5;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  transition: 0.3s ease;
 }
 
 .signup-link:hover {
-  color: #f15a38;
+  color: #C9A875;
 }
 
 .signin-btn {
   text-decoration: none;
-  background: #f15a38;
-  color: white;
-  padding: 11px 23px;
-  border-radius: 25px;
+  padding: 10px 20px;
+  border: 1px solid #C9A875;
+  color: #C9A875;
+  font-family: 'DM Sans', sans-serif;
   font-size: 13px;
-  font-weight: 600;
   transition: 0.3s ease;
 }
 
 .signin-btn:hover {
-  background: #d94325;
-  transform: translateY(-2px);
+  background: #193D32;
+  color: #F2EEE5;
 }
-
-/* Cart */
 
 .cart-link {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   text-decoration: none;
-  color: #333333;
-  font-size: 14px;
-  font-weight: 500;
+  color: #F2EEE5;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
 }
 
-.cart-icon {
-  font-size: 20px;
+.cart-link:hover {
+  color: #C9A875;
 }
 
 .cart-count {
-  background: #f15a38;
-  color: white;
-  min-width: 21px;
-  height: 21px;
+  background: #C9A875;
+  color: #101C22;
   border-radius: 50%;
+  min-width: 20px;
+  height: 20px;
   display: flex;
   justify-content: center;
   align-items: center;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-/* Responsive */
+/* RESPONSIVE */
 
-@media (max-width: 1000px) {
+@media (max-width: 950px) {
   .savora-header {
-    padding: 0 3%;
-  }
-
-  .savora-nav {
-    gap: 17px;
-  }
-
-  .header-actions {
-    gap: 12px;
-  }
-}
-
-@media (max-width: 750px) {
-  .savora-header {
-    height: auto;
-    padding: 17px 5%;
     flex-wrap: wrap;
     gap: 18px;
   }
@@ -181,31 +165,32 @@ body {
   .savora-nav {
     order: 3;
     width: 100%;
-    overflow-x: auto;
-    padding: 8px 0;
-    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 550px) {
+  .logo-text {
+    font-size: 27px;
   }
 
-  .savora-nav a {
-    white-space: nowrap;
+  .logo-monogram {
+    width: 42px;
+    height: 42px;
+    font-size: 29px;
   }
 
   .header-actions {
-    margin-left: auto;
+    gap: 10px;
+  }
+
+  .savora-nav {
+    gap: 12px;
+  }
+
+  .savora-nav a {
+    font-size: 11px;
   }
 }
-
-@media (max-width: 450px) {
-  .savora-logo {
-    font-size: 25px;
-  }
-
-  .signup-link {
-    display: none;
-  }
-
-  .signin-btn {
-    padding: 9px 15px;
-  }
-}
-

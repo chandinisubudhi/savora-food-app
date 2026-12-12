@@ -12,6 +12,7 @@ import Cart from "./Cart";
 
 import { useSelector } from "react-redux";
 import "./App.css";
+
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -20,72 +21,85 @@ function App() {
     (globalState) => globalState.cart
   );
 
+  const cartCount = cartItems.reduce(
+    (total, item) => total + (item.quantity || 1),
+    0
+  );
+
   return (
-    
     <BrowserRouter>
+      <div className="app-wrapper">
 
-      <header className="savora-header">
+        {/* PREMIUM NAVBAR */}
+        <header className="savora-header">
 
-        {/* Logo */}
-        <Link to="/home" className="savora-logo">
-          <span className="logo-icon">🍽️</span>
-          <span className="logo-text">savora</span>
-          <span className="logo-dot">.</span>
-        </Link>
+          {/* PREMIUM LOGO */}
+          <Link to="/home" className="savora-logo">
 
-        {/* Menu Links */}
-        <nav className="savora-nav">
+            <span className="logo-monogram">S</span>
 
-          <Link to="/home">Home</Link>
-
-          <Link to="/veg">Veg</Link>
-
-          <Link to="/nonveg">Non-Veg</Link>
-
-          <Link to="/refreshments">Refreshments</Link>
-
-          <Link to="/about">About Us</Link>
-
-        </nav>
-
-        {/* Right Section */}
-        <div className="header-actions">
-
-          <Link to="/signup" className="signup-link">
-            Sign Up
-          </Link>
-
-          <Link to="/signin" className="signin-btn">
-            Sign In
-          </Link>
-
-          <Link to="/cart" className="cart-link">
-            <span className="cart-icon">🛒</span>
-            <span>Cart</span>
-            <span className="cart-count">
-              {cartItems.length}
+            <span className="logo-content">
+              <span className="logo-text">SAVORA</span>
+              <span className="logo-tagline">
+                THE ART OF FINE DINING
+              </span>
             </span>
+
           </Link>
 
-        </div>
+          {/* NAVIGATION */}
+          <nav className="savora-nav">
+            <Link to="/home">Home</Link>
+            <Link to="/veg">Veg</Link>
+            <Link to="/nonveg">Non-Veg</Link>
+            <Link to="/refreshments">Refreshments</Link>
+            <Link to="/about">About Us</Link>
+          </nav>
 
-      </header>
+          {/* HEADER ACTIONS */}
+          <div className="header-actions">
 
-      <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/home" element={<Home />} />
-          <Route path="/veg" element={<Veg />} />
-          <Route path="/nonveg" element={<NonVeg />} />
-          <Route path="/refreshments" element={<Refreshments />} />
-          <Route path="/signup" element={<SignUp />} />
-          <Route path="/signin" element={<SignIn />} />
-          <Route path="/about" element={<AboutUs />} />
-          <Route path="/cart" element={<Cart />} />
-        </Routes>
-        <ToastContainer position="bottom-center" autoClose={2000} />
-      </main>
-     
+            <Link to="/signup" className="signup-link">
+              Sign Up
+            </Link>
+
+            <Link to="/signin" className="signin-btn">
+              Sign In
+            </Link>
+
+            <Link to="/cart" className="cart-link">
+              <span>♧</span>
+              <span>Cart</span>
+              <span className="cart-count">
+                {cartCount}
+              </span>
+            </Link>
+
+          </div>
+
+        </header>
+
+        {/* ROUTES */}
+        <main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/home" element={<Home />} />
+            <Route path="/veg" element={<Veg />} />
+            <Route path="/nonveg" element={<NonVeg />} />
+            <Route path="/refreshments" element={<Refreshments />} />
+            <Route path="/signup" element={<SignUp />} />
+            <Route path="/signin" element={<SignIn />} />
+            <Route path="/about" element={<AboutUs />} />
+            <Route path="/cart" element={<Cart />} />
+          </Routes>
+        </main>
+
+        <ToastContainer
+          position="bottom-center"
+          autoClose={2000}
+        />
+
+      </div>
     </BrowserRouter>
   );
 }
