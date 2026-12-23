@@ -194,3 +194,69 @@
     font-size: 11px;
   }
 }
+/* Register Navbar Button */
+.header-actions .register {
+  background: #C9A875;
+  color: #101C22;
+  padding: 10px 20px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: 600;
+  border: 1px solid #C9A875;
+  transition: 0.3s ease;
+}
+
+.header-actions .register:hover {
+  background: #F2EEE5;
+  color: #193D32;
+}
+
+/* Login Navbar Button */
+.header-actions .login {
+  background: transparent;
+  color: #C9A875;
+  padding: 10px 20px;
+  border: 1px solid #C9A875;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.header-actions .login:hover {
+  background: #C9A875;
+  color: #101C22;
+}
+
+
+.app-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #101C22;
+  color: #F2EEE5;
+}
+
+main {
+  width: 100%;
+  min-height: calc(100vh - 80px);
+}
+
+/* logout button */
+.header-actions button {
+  background: #c9a875;
+  color: #101c22;
+  border: 1px solid #c9a875;
+  padding: 9px 20px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* logout button hover effect */
+.header-actions button:hover {
+  background: transparent;
+  color: #c9a875;
+  border: 1px solid #c9a875;
+}

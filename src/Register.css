@@ -1,0 +1,64 @@
+
+/* Register Form */
+form {
+  width: 380px;
+  margin: 60px auto;
+  padding: 35px;
+  background-color: #19272B;
+  border: 1px solid #C9A875;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Input Fields */
+form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 15px;
+  border: 1px solid #45545A;
+  border-radius: 8px;
+  background-color: #101C22;
+  color: #F2EEE5;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+form input::placeholder {
+  color: #A5A5A5;
+}
+
+form input:focus {
+  border-color: #C9A875;
+  box-shadow: 0 0 7px rgba(201, 168, 117, 0.3);
+}
+
+/* Register Button */
+form button {
+  padding: 14px;
+  background-color: #C9A875;
+  color: #101C22;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+form button:hover {
+  background-color: #F2EEE5;
+  transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  form {
+    width: 80%;
+    padding: 25px;
+  }
+}
+

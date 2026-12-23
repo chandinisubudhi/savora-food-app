@@ -1,46 +1,51 @@
 
-import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Route, Routes } from "react-router-dom"; // imports components to handle page navigation
+import AboutUs from "./AboutUs"; // imports the about us page
+import Home from "./Home"; // imports the home page
+import NonVeg from "./NonVeg"; // imports the non-veg page
+import Veg from "./Veg"; // imports the veg page
+import Refreshments from "./Refreshments"; // imports the refreshments page
+import Register from "./Register"; // imports the registration page
+import Login from "./Login"; // imports the login page
+import Cart from "./Cart"; // imports the cart page
+import { useSelector } from "react-redux"; // used to access cart data from redux
+import "./App.css"; // imports the main app styling
+import { ToastContainer } from "react-toastify"; // imports the toast notification container
+import "react-toastify/dist/ReactToastify.css"; // imports the toast notification styling
 
-import AboutUs from "./AboutUs";
-import Home from "./Home";
-import NonVeg from "./NonVeg";
-import Veg from "./Veg";
-import Refreshments from "./Refreshments";
-import SignUp from "./SignUp";
-import SignIn from "./SignIn";
-import Cart from "./Cart";
+function App() { // creates the main app component
 
-import { useSelector } from "react-redux";
-import "./App.css";
-
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-
-function App() {
   const cartItems = useSelector(
-    (globalState) => globalState.cart
+    (globalState) => globalState.cart // gets all cart items from the redux store
   );
 
+  let user = JSON.parse(localStorage.getItem("loggedInUser")); // gets the logged-in user's details from local storage
+
+  let logoutLogics = () => { // handles the logout process
+    localStorage.removeItem("loggedInUser"); // removes the user's login details
+    window.location.reload(); // refreshes the page after logout
+  };
+
   const cartCount = cartItems.reduce(
-    (total, item) => total + (item.quantity || 1),
-    0
+    (total, item) => total + (item.quantity || 1), // adds the quantities of all cart items
+    0 // starts the total count from zero
   );
 
   return (
-    <BrowserRouter>
-      <div className="app-wrapper">
+    <BrowserRouter> {/* enables navigation between different pages */}
+      <div className="app-wrapper"> {/* main wrapper for the entire website */}
 
         {/* PREMIUM NAVBAR */}
-        <header className="savora-header">
+        <header className="savora-header"> {/* creates the website navigation bar */}
 
-          {/* PREMIUM LOGO */}
-          <Link to="/home" className="savora-logo">
+          {/* LOGO */}
+          <Link to="/home" className="savora-logo"> {/* makes the logo clickable and opens the home page */}
 
-            <span className="logo-monogram">S</span>
+            <span className="logo-monogram">S</span> {/* displays the savora logo letter */}
 
-            <span className="logo-content">
-              <span className="logo-text">SAVORA</span>
-              <span className="logo-tagline">
+            <span className="logo-content"> {/* groups the logo name and tagline */}
+              <span className="logo-text">SAVORA</span> {/* displays the website name */}
+              <span className="logo-tagline"> {/* displays the tagline below the logo */}
                 THE ART OF FINE DINING
               </span>
             </span>
@@ -48,29 +53,41 @@ function App() {
           </Link>
 
           {/* NAVIGATION */}
-          <nav className="savora-nav">
-            <Link to="/home">Home</Link>
-            <Link to="/veg">Veg</Link>
-            <Link to="/nonveg">Non-Veg</Link>
-            <Link to="/refreshments">Refreshments</Link>
-            <Link to="/about">About Us</Link>
+          <nav className="savora-nav"> {/* contains links to the main pages */}
+            <Link to="/home">Home</Link> {/* opens the home page */}
+            <Link to="/veg">Veg</Link> {/* opens the veg page */}
+            <Link to="/nonveg">Non-Veg</Link> {/* opens the non-veg page */}
+            <Link to="/refreshments">Refreshments</Link> {/* opens the refreshments page */}
+            <Link to="/about">About Us</Link> {/* opens the about us page */}
           </nav>
 
           {/* HEADER ACTIONS */}
-          <div className="header-actions">
+          <div className="header-actions"> {/* contains login, register, logout and cart options */}
 
-            <Link to="/signup" className="signup-link">
-              Sign Up
-            </Link>
+            {user ? ( // checks whether a user is logged in
+              <>
+                <span>Welcome {user.name}</span> {/* displays the logged-in user's name */}
 
-            <Link to="/signin" className="signin-btn">
-              Sign In
-            </Link>
+                <button onClick={logoutLogics}> {/* calls the logout function when clicked */}
+                  Logout
+                </button>
+              </>
+            ) : ( // runs when no user is logged in
+              <>
+                <Link to="/register" className="register"> {/* opens the registration page */}
+                  Register
+                </Link>
 
-            <Link to="/cart" className="cart-link">
-              <span>♧</span>
-              <span>Cart</span>
-              <span className="cart-count">
+                <Link to="/login" className="login"> {/* opens the login page */}
+                  Login
+                </Link>
+              </>
+            )}
+
+            <Link to="/cart" className="cart-link"> {/* opens the shopping cart page */}
+              <span>♧</span> {/* displays the cart symbol */}
+              <span>Cart</span> {/* displays the cart label */}
+              <span className="cart-count"> {/* displays the total number of cart items */}
                 {cartCount}
               </span>
             </Link>
@@ -80,23 +97,24 @@ function App() {
         </header>
 
         {/* ROUTES */}
-        <main>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/home" element={<Home />} />
-            <Route path="/veg" element={<Veg />} />
-            <Route path="/nonveg" element={<NonVeg />} />
-            <Route path="/refreshments" element={<Refreshments />} />
-            <Route path="/signup" element={<SignUp />} />
-            <Route path="/signin" element={<SignIn />} />
-            <Route path="/about" element={<AboutUs />} />
-            <Route path="/cart" element={<Cart />} />
+        <main> {/* displays the page selected by the user */}
+          <Routes> {/* defines all the available website routes */}
+            <Route path="/" element={<Home />} /> {/* displays the home page by default */}
+            <Route path="/home" element={<Home />} /> {/* opens the home page */}
+            <Route path="/veg" element={<Veg />} /> {/* opens the veg page */}
+            <Route path="/nonveg" element={<NonVeg />} /> {/* opens the non-veg page */}
+            <Route path="/refreshments" element={<Refreshments />} /> {/* opens the refreshments page */}
+            <Route path="/register" element={<Register />} /> {/* opens the registration page */}
+            <Route path="/login" element={<Login />} /> {/* opens the login page */}
+            <Route path="/about" element={<AboutUs />} /> {/* opens the about us page */}
+            <Route path="/cart" element={<Cart />} /> {/* opens the cart page */}
           </Routes>
         </main>
 
+        {/* TOAST NOTIFICATIONS */}
         <ToastContainer
-          position="bottom-center"
-          autoClose={2000}
+          position="top-right" // displays notifications at the top-right corner
+          autoClose={2000} // closes notifications automatically after 2 seconds
         />
 
       </div>
@@ -104,7 +122,4 @@ function App() {
   );
 }
 
-export default App;
-
-
-
+export default App; // exports the app component

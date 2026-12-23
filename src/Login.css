@@ -1,0 +1,63 @@
+
+/* Login Page */
+form {
+  width: 350px;
+  margin: 100px auto;
+  padding: 40px;
+  background-color: #19272B;
+  border: 1px solid #C9A875;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Input Fields */
+form input {
+  padding: 15px;
+  border: 1px solid #45545A;
+  border-radius: 8px;
+  background-color: #101C22;
+  color: #F2EEE5;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s;
+}
+
+form input::placeholder {
+  color: #A5A5A5;
+}
+
+form input:focus {
+  border-color: #C9A875;
+  box-shadow: 0 0 6px rgba(201, 168, 117, 0.3);
+}
+
+/* Login Button */
+form button {
+  padding: 14px;
+  background-color: #C9A875;
+  color: #101C22;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background-color: #F2EEE5;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  form {
+    width: 75%;
+    padding: 25px;
+  }
+}
+
+
